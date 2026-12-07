@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>113 期末上機考解題流程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+/* VOICE: calm, exact study notes; every step, value and pitfall kept
+   IDEA: a survey map sheet — each question is a map panel with its own legend box
+   PICTURE: score-weight bars on the cover, the computed check figures inside each panel
+   COLOUR and TYPE: sea #bfe3ee, land #fbfbf2, contour brown, ink, magenta route for warnings; Overpass 800 + Noto Sans TC
+   LAYOUT: title band, sticky section links, one panel per question, print = one question per A4 page */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4eef1);--sea:light-dark(#bfe3ee,#123544);--brown:light-dark(#a8551b,#e09a62);--mag:light-dark(#d6127e,#ff5fb2);--line:light-dark(#d9d6c3,#29424f);--card:light-dark(#ffffff,#132a35);--soft:light-dark(#5a6a72,#a6b8bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,"Noto Sans TC","Noto Sans CJK TC",sans-serif;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 .5em}h3{font-size:19px;margin:1.6em 0 .5em;color:var(--brown)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1em;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--sea);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brown);padding:10px 14px;border-radius:6px;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.5em 0 1em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--sea);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+figure{margin:1em 0 1.4em}figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}figcaption{font-size:13.5px;color:var(--soft);margin-top:6px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);border-bottom:3px solid var(--ink)}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin:0 0 .35em;letter-spacing:-.01em}
+.hero .lede{font-size:18px;max-width:46em;margin:0 0 1.2em}
+.legend{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.legend .t{grid-column:1/-1;font-family:Overpass,sans-serif;font-weight:800;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:15px}
+.row b{font-family:Overpass,"Noto Sans TC",sans-serif}
+.bar{height:12px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brown)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:14px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:4px}.dl:focus-visible{outline:3px solid var(--mag);outline-offset:2px}.meta{font-size:13.5px;color:var(--soft);margin-top:12px}
+@media(max-width:700px){.legend{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>113 期末上機考：六題解題流程</h1>
+<p class="lede">遙測與地理資訊系統應用（ArcGIS Pro）考古題整理。每題都有操作步驟、要填的參數、最容易錯的地方，以及用考古題原始資料算出來、可以拿來對答案的數字。</p>
+<div class="legend" aria-label="配分">
+<div class="t">配分與建議時間（共 120 分、120 分鐘）</div>
+<div class="row"><b>第 1 題</b><span class="bar"><i style="width:50%"></i></span><span class="n">15 分</span></div>
+<div class="row"><b>第 2 題</b><span class="bar"><i style="width:100%"></i></span><span class="n">30 分</span></div>
+<div class="row"><b>第 3 題</b><span class="bar"><i style="width:50%"></i></span><span class="n">15 分</span></div>
+<div class="row"><b>第 4 題</b><span class="bar"><i style="width:66.7%"></i></span><span class="n">20 分</span></div>
+<div class="row"><b>第 5 題</b><span class="bar"><i style="width:66.7%"></i></span><span class="n">20 分</span></div>
+<div class="row"><b>第 6 題</b><span class="bar"><i style="width:66.7%"></i></span><span class="n">20 分</span></div>
+</div>
+<p><a class="dl" href="gis-final-113-guide.pdf">下載 PDF 版</a></p>
+<p class="meta">整理日期 2026-12-08。對答案的數字是用考古題附的資料自行計算的；牽涉河道的結果會因 ArcGIS 處理平地的方式不同而略有差距，文中有標註。</p>
+</div></header>
+
+<style>
+nav.toc{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--brown);color:var(--brown);outline:none}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+.panel{border-bottom:1px solid var(--line)}
+.panel .kicker{font-family:Overpass,sans-serif;font-weight:800;color:var(--brown);font-size:15px;margin:0 0 4px}
+.warn{border-left:4px solid var(--mag);background:var(--card);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0}
+.warn b:first-child{color:var(--mag)}
+.check{border:2px solid var(--ink);background:var(--card);padding:12px 16px;border-radius:4px;margin:1.2em 0}
+.check>b{font-family:Overpass,"Noto Sans TC",sans-serif}
+ol,ul{padding-inline-start:1.4em}li{margin:.25em 0}
+.cp{float:right;font:13px/1 inherit;margin:-2px 0 0 8px;padding:6px 10px;min-height:32px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+</style>
+<nav class="toc scroll" aria-label="章節">
+<a href="#setup">通用設定</a><a href="#q1">第 1 題 數化</a><a href="#q2">第 2 題 位置選取</a><a href="#q3">第 3 題 地形</a><a href="#q4">第 4 題 集水區</a><a href="#q5">第 5 題 網格分析</a><a href="#q6">第 6 題 製圖</a><a href="#fix">錯誤排除</a><a href="#list">交卷檢查</a>
+</nav>
+
+<section class="band panel" id="setup"><div class="wrap">
+<p class="kicker">開考前五分鐘</p>
+<h2>先把專案結構建對，後面每一題都不會存錯地方</h2>
+<ol>
+<li><b>開新專案</b>：名稱 <code>學號_Final</code>（例如 <code>E84XXXXXX_Final</code>），存放位置選<b>全英文、沒有中文</b>的資料夾，例如 <code>D:\GIS</code>。專案、預設 gdb 與資料夾會一起建立，路徑一致就不會出現 ERROR 000732。</li>
+<li><b>一題一張地圖</b>：地圖1～地圖6，在地圖上按右鍵可以改名。</li>
+<li><b>每張地圖建三個群組圖層</b>（在地圖上按右鍵 →「新增群組圖層」）：<b>原始資料</b>放題目給的檔案，<b>過程</b>放中間產物，<b>結果</b>放題目要求的成果。</li>
+<li><b>最後結果另存到輸出資料夾</b>。在工具的輸出欄位點資料夾圖示瀏覽，不要手打路徑。網格存進資料夾時檔名加 <code>.tif</code>，向量存成 <code>.shp</code>。網格檔名不要用中文或空格。</li>
+<li><b>交卷</b>：存檔，把整個專案資料夾壓縮成 <code>學號_Final.zip</code> 上傳。考試時可以上網搜尋，但不能打開課程講義。</li>
+</ol>
+<div class="check"><b>第 3、4、5 題用的是同一份 DEM</b>：三個資料夾的 <code>Test_Geodatabase.gdb</code> 裡都只有一個網格，都叫 <b>Q3</b>，內容完全相同。
+<ul>
+<li>903 × 561 格，每格約 20 m</li>
+<li>8 位元整數：高程只有 0～255 m</li>
+<li>座標系統是「未知」：加入時跳出警告不用理。坡度、坡向的「方法」要選<b>平面</b>，Z 因子保持 <b>1</b></li>
+</ul></div>
+</div></section>
+
+<section class="band panel" id="q1"><div class="wrap">
+<p class="kicker">第 1 題・數化地圖・15 分・對應實習 2、3、4</p>
+<h2>畫 5 條線和 3 個面，再加一個名稱欄位</h2>
+<table class="stack"><thead><tr><th>檔案</th><th>要畫的東西</th><th>筆數</th></tr></thead><tbody>
+<tr><td>線 shapefile（折線）</td><td>小東路（雙線）、林森路（雙線）、勝利路（單線）</td><td class="n">5 筆</td></tr>
+<tr><td>面 shapefile（面）</td><td>水利系館、海工大樓、小東公園</td><td class="n">3 筆</td></tr>
+</tbody></table>
+<p><b>單線</b>：沿道路中心畫一條。<b>雙線</b>：道路兩側邊緣各畫一條，所以小東路、林森路各 2 筆。</p>
+<p class="check"><b>底圖判讀</b>：上方東西向寬路是小東路，右側有分隔島的是林森路，左側較窄的是勝利路，中間是長榮路（不用畫）。小東公園在林森路與小東路口東北側，夾在小東路與東豐路之間，裡面有方形溜冰場。水利系館在成功校區小東路側門附近，海工大樓也在成功校區。考場可以開 Google Maps 衛星圖確認。</p>
+<h3>操作步驟</h3>
+<ol>
+<li>開地圖1，建三個群組。加入 <code>Q1圖.png</code> 放進「原始資料」。看不到圖就在它上面按右鍵選「縮放至圖層」。這張圖只設了座標系統、沒有地理配準，題目也沒要求配準，<b>不要花時間做</b>。</li>
+<li>在目錄的「資料夾」裡，對輸出資料夾按右鍵 →「新增」→「Shapefile」，建兩個檔：
+<ul><li><code>Q1_道路</code>：幾何類型選<b>折線</b></li><li><code>Q1_建物</code>：幾何類型選<b>面</b></li><li>座標系統都選 <b>TWD 1997 TM Taiwan</b>，跟地圖一樣</li></ul></li>
+<li><b>數化線</b>：「編輯」頁籤 →「建立」→ 點選 <code>Q1_道路</code> 範本，沿路點選，<b>雙擊或按 F2 結束一條</b>。每條路從圖的一端畫到另一端，路口處沿邊線直接拉過去。</li>
+<li><b>數化面</b>：換成 <code>Q1_建物</code> 範本，沿外框點選，雙擊後會自動封閉。</li>
+<li><b>新增欄位</b>（實習 4）：開屬性表 →「新增」欄位，名稱填 <code>Name</code>，資料類型選<b>文字</b>，到「欄位」頁籤按「儲存」。回屬性表逐列填名稱；點選某一列，地圖上那一筆會亮起來。</li>
+<li>到「編輯」頁籤按<b>「儲存」</b>，把兩個 shp 拖進「結果」，再存專案。</li>
+</ol>
+<div class="warn"><b>容易丟分</b>：忘記儲存編輯（交出去是空檔）；幾何類型選錯（建好後不能改，只能重建）；雙線只畫一條；選錯範本把線畫進面圖層；欄位名稱太長（shapefile 欄位名最多 10 個字元）。</div>
+<div class="check"><b>對答案</b>：道路屬性表 <b>5 列</b>、建物屬性表 <b>3 列</b>，每一列都有填名稱。</div>
+</div></section>
+
+<section class="band panel" id="q2"><div class="wrap">
+<p class="kicker">第 2 題・找出／製作指定圖徵・30 分・對應實習 7</p>
+<h2>把水位站變成點，再用「按位置選擇」做三次選取</h2>
+<h3>第 0 步：用 XY 表格轉點建立水位站</h3>
+<p><code>流量.csv</code> 就是 <code>測站基本資料.xlsx</code> 的「水位流量含砂量」工作表，共 781 站，有 TWD97 座標。在地理處理搜尋 <b>XY 表格轉點</b>：</p>
+<table class="stack"><thead><tr><th>參數</th><th>填什麼</th></tr></thead><tbody>
+<tr><td>輸入表格</td><td><code>流量.csv</code></td></tr>
+<tr><td>X 欄位</td><td>TWD97M2(X坐標)</td></tr>
+<tr><td>Y 欄位</td><td>TWD97M2(Y坐標)</td></tr>
+<tr><td>座標系統</td><td><b>TWD 1997 TM Taiwan</b>（預設是 WGS84，一定要改）</td></tr>
+<tr><td>輸出</td><td>水位站，放「過程」群組</td></tr>
+</tbody></table>
+<p>有 24 站沒有座標，轉出來沒有位置是正常的。子集水區 shp（<code>110年度全臺839子集水區範圍圖_UTF8.shp</code>，名稱欄位是 <code>WS_NAME</code>）放「原始資料」。</p>
+<div class="check"><b>核心規則</b>：按位置選擇時，如果「選擇圖徵」那個圖層已經有選取，工具<b>只會拿被選到的那幾筆</b>去比對。2.1、2.2 靠這條規則只針對單一集水區；2.3 要先清除選取，也是因為這條規則。</div>
+
+<h3>2.1 那羅溪內部的水位站 → 那羅溪水位站.shp</h3>
+<ol>
+<li>按屬性選擇子集水區：<code>WS_NAME</code> <b>等於</b> <code>那羅溪</code>。</li>
+<li>按位置選擇：輸入圖徵選水位站，關係選<b>交集</b>，選擇圖徵選子集水區，選擇類型選新建選擇。</li>
+<li>在水位站上按右鍵 →「資料」→「匯出圖徵」，存成 <code>那羅溪水位站.shp</code>。</li>
+</ol>
+<div class="warn"><b>陷阱</b>：頭前溪流域裡同時有「那羅」和「那羅溪」兩個子集水區。用「包含」會兩個都選到，一定要用<b>等於</b>，並確認只選到 1 筆。</div>
+
+<h3>2.2 大內外部、500 m 內的水位站 → 大內外500m集水區.shp</h3>
+<ol>
+<li>按屬性選擇：<code>WS_NAME</code> 等於 <code>大內</code>（曾文溪流域）。</li>
+<li>按位置選擇：輸入圖徵選水位站，關係選<b>在距離範圍內</b>，選擇圖徵選子集水區，距離填 <b>500 公尺</b>，選擇類型選新建選擇。這時選到 5 站。</li>
+<li>再做一次按位置選擇：關係選<b>交集</b>，選擇類型選<b>從目前的選擇中移除</b>，剩 4 站。</li>
+<li>匯出成 <code>大內外500m集水區.shp</code>。檔名雖然叫「集水區」，但題目要的是水位站，輸出的是點。</li>
+</ol>
+<p>為什麼要做第 3 步：「在距離範圍內」會把距離 0 的站，也就是集水區裡面的站，一起選進來，所以要把內部的走馬瀨移除。</p>
+<figure><img src="img/q2.jpg" alt="大內子集水區與周邊水位站，紅點為外部且 500 公尺內的四站" loading="lazy"><figcaption>紅點是答案，灰方塊（走馬瀨）在大內裡面要移除，虛線是距邊界 500 m。</figcaption></figure>
+
+<h3>2.3 內部沒有水位站的子集水區 → 無水位站子集水區.shp</h3>
+<ol>
+<li>先在「地圖」頁籤按<b>「清除」</b>，把所有選取清掉。</li>
+<li>按位置選擇：輸入圖徵選<b>子集水區</b>，關係選交集，選擇圖徵選<b>水位站</b>。這時選到的是「有」水位站的 215 個。</li>
+<li>開屬性表按<b>「切換」</b>，反轉成沒有水位站的 624 個。也可以在按位置選擇時直接勾「反轉空間關係」。</li>
+<li>匯出成 <code>無水位站子集水區.shp</code>。</li>
+</ol>
+<div class="warn"><b>匯出注意</b>：匯出圖徵<b>只會匯被選取的那幾筆</b>，匯出前先看屬性表下方「已選取 x / 總數」。輸出位置要瀏覽到輸出資料夾、檔名加 <code>.shp</code>，否則會存進預設的 gdb。</div>
+<table class="stack"><thead><tr><th>小題</th><th>筆數</th><th>內容</th></tr></thead><tbody>
+<tr><td>2.1</td><td class="n">3 站</td><td>內灣、內灣(1)、內灣(2)</td></tr>
+<tr><td>2.2</td><td class="n">4 站</td><td>玉峰橋 157 m、二溪大橋 193 m、玉豐大橋 439 m、曾文溪橋 487 m（山上(1) 516 m，不選）</td></tr>
+<tr><td>2.3</td><td class="n">624 個</td><td>839 個子集水區扣掉有站的 215 個</td></tr>
+</tbody></table>
+<p>以上數字包含已廢站。題目說「全部水位站」，不要用存廢狀態去篩選；如果只留現存站，2.1 會變 1 站、2.2 會變 3 站。</p>
+</div></section>
+
+<section class="band panel" id="q3"><div class="wrap">
+<p class="kicker">第 3 題・地形分析・15 分・對應實習 8</p>
+<h2>同一張 Q3 跑五個「表面」工具，全卷最好拿的分數</h2>
+<p>五個工具都在 <b>Spatial Analyst 工具 → 表面</b>，<b>輸入全部是 Q3</b>。它們彼此獨立，不是一個接一個。題目說「未提到的要求可任意設置」，除了等高線間距，其他用預設值即可。</p>
+<table class="stack"><thead><tr><th>要做的圖</th><th>工具</th><th>參數</th><th>輸出</th></tr></thead><tbody>
+<tr><td>等高線</td><td>輪廓（Contour）</td><td><b>等高線間距 75</b>，其他預設</td><td><code>Q3_contour.shp</code></td></tr>
+<tr><td>坡度圖</td><td>坡度（Slope）</td><td>輸出測量選「度」，方法選<b>平面</b>，Z 因子 1</td><td><code>Q3_slope.tif</code></td></tr>
+<tr><td>坡向圖</td><td>坡向（Aspect）</td><td>方法選<b>平面</b>（舊版沒有這個欄位就略過）</td><td><code>Q3_aspect.tif</code></td></tr>
+<tr><td>日照陰影圖</td><td>山影（Hillshade）</td><td>方位角 315、高度角 45、Z 因子 1（都是預設）</td><td><code>Q3_hillshade.tif</code></td></tr>
+<tr><td>曲率圖</td><td>曲率（Curvature）</td><td>Z 因子 1；剖面曲率、平面曲率是額外輸出，可不填</td><td><code>Q3_curvature.tif</code></td></tr>
+</tbody></table>
+<p>在地理處理直接搜尋英文名稱最快，例如 <code>Aspect</code>，選標示「Spatial Analyst 工具」的那個（3D Analyst 版本算出來也一樣）。</p>
+<div class="warn"><b>容易錯</b>：做坡向或曲率時，輸入下拉選單會多出剛做好的 <code>Q3_slope</code>，選到它就會整個錯，每次都要確認輸入是 <b>Q3</b>。網格存進資料夾要加 <code>.tif</code>，沒加會存成 Esri Grid（名稱限 13 字、不能有中文）。工具若跳出「擴充模組未授權」，到「專案 → 授權」勾選 Spatial Analyst。</div>
+<figure><img src="img/q3.jpg" alt="用 Q3 網格算出的 DEM、等高線、坡度、坡向、山影、曲率六張預覽圖" loading="lazy"><figcaption>預期結果長相，顏色跟 ArcGIS 預設不同沒關係。</figcaption></figure>
+<div class="check"><b>對答案</b>
+<ul>
+<li>等高線屬性表的 Contour 欄位<b>只有 75、150、225 三種值</b>（DEM 最高只到 255）</li>
+<li>坡度約 0～57°，東邊山區陡、西邊平原平</li>
+<li>坡向圖左半大片 -1（平地）是正常的，因為高程只存整數</li>
+<li>東邊最高處被切平在 255，那裡坡度為 0，也是正常的</li>
+<li>曲率約 -18～18：正值是凸的（山脊），負值是凹的（山谷）</li>
+</ul></div>
+</div></section>
+
+<section class="band panel" id="q4"><div class="wrap">
+<p class="kicker">第 4 題・製作集水區・20 分・對應實習 11（必考）</p>
+<h2>流動方向要做兩次：一次找 sink，填完再做一次</h2>
+<p>除了「條件函數」在「條件式」底下，其他工具都在 <b>Spatial Analyst 工具 → 水文分析</b>。輸入的 Q3 跟第 3 題是同一份 DEM。</p>
+<h3>Part A：檢查並填補 sink</h3>
+<table class="stack"><thead><tr><th>步驟</th><th>工具</th><th>輸入</th><th>輸出</th></tr></thead><tbody>
+<tr><td>1</td><td>流動方向</td><td><b>Q3（原始 DEM）</b></td><td><code>Q4_fdir0.tif</code></td></tr>
+<tr><td>2</td><td>水池（Sink）</td><td>步驟 1 的 <code>Q4_fdir0</code></td><td><code>Q4_sink.tif</code></td></tr>
+<tr><td>3</td><td>填充（Fill）</td><td><b>Q3（原始 DEM）</b>，不是 sink 圖</td><td><code>Q4_fill.tif</code></td></tr>
+</tbody></table>
+<h3>Part B：劃集水區</h3>
+<table class="stack"><thead><tr><th>步驟</th><th>工具</th><th>輸入與設定</th><th>輸出</th></tr></thead><tbody>
+<tr><td>4</td><td>流動方向（<b>重做</b>）</td><td><code>Q4_fill</code></td><td><code>Q4_fdir.tif</code></td></tr>
+<tr><td>5</td><td>累積流量</td><td>流向點陣選 <code>Q4_fdir</code></td><td><code>Q4_acc.tif</code></td></tr>
+<tr><td>6</td><td>條件函數（Con）</td><td>條件點陣選 <code>Q4_acc</code>；運算式 <code>Value &gt; 800</code>；true 值 1；false <b>留空</b></td><td><code>Q4_stream.tif</code></td></tr>
+<tr><td>7</td><td>河流鍊</td><td>河流點陣選 <code>Q4_stream</code>；流向點陣選 <code>Q4_fdir</code></td><td><code>Q4_link.tif</code></td></tr>
+<tr><td>8</td><td>流域</td><td>流向點陣選 <code>Q4_fdir</code>；傾瀉點選 <code>Q4_link</code>；傾瀉點欄位選 Value</td><td><code>Q4_watershed.tif</code></td></tr>
+</tbody></table>
+<h3>每一步在做什麼</h3>
+<ul>
+<li><b>先填 sink</b>：窪地會把水困住，流量累積到那裡就斷掉，河道變成一段一段的。</li>
+<li><b>流向做兩次</b>：步驟 1 只是拿來找 sink；步驟 5、7、8 全部要用填完後重算的 <code>Q4_fdir</code>。</li>
+<li><b>流量 &gt; 800</b>：上游超過 800 格流進來就算河道，800 格 × 20 m × 20 m 約 0.32 km²。</li>
+<li><b>河流鍊</b>：在每個匯流點把河道切開，每段一個編號。</li>
+<li><b>流域</b>：每段河流鍊當出口往上游劃出子集水區，所以<b>集水區數量會等於河流鍊段數</b>。</li>
+</ul>
+<div class="warn"><b>容易錯</b>：步驟 5、7、8 用了沒填過的 <code>Q4_fdir0</code>；累積流量的輸入選成 DEM（它要的是流向）；填充的輸入選成 sink 圖；Con 運算式的大於號前後要空格，false 不能填 0。</div>
+<figure><img src="img/q4.jpg" alt="水池、累積流量、河流鍊與流域四張預覽圖" loading="lazy"><figcaption>水池、累積流量、Con 後的河流鍊、流域的預期長相。</figcaption></figure>
+<div class="check"><b>對答案</b>（含實際在 ArcGIS Pro 跑出的值）
+<ul>
+<li>水池：值為 1～2573，代表約 2,500 個 sink，確定要填</li>
+<li>填充後的流向：<b>只有 1、2、4、8、16、32、64、128</b>；出現 3、5 之類的數字就是用了沒填過的 DEM</li>
+<li>累積流量：最大值 111,108，在西邊主河道出口</li>
+<li>Con：只有 1 這個值，約 1.2 萬格</li>
+<li>河流鍊與流域：約 300 多段／300 多個，兩者數量要相同；流域符號系統改成「唯一值」</li>
+</ul></div>
+</div></section>
+
+<section class="band panel" id="q5"><div class="wrap">
+<p class="kicker">第 5 題・網格資料分析・20 分・對應實習 12</p>
+<h2>兩個條件各做成一張圖，再取交集轉成 shp</h2>
+<pre>Q3 → 點陣計算機（50~100）→ Q5_elev → 點陣轉多邊形 → Q3_50_100.shp
+Q3 → 流向 → 水池 → 填充 → 流向 → 累積流量 → Con(&gt;1000)
+   → 歐幾里德距離 → 重新分類(≤200) → 點陣轉多邊形 → River_200.shp
+兩個條件 → 點陣計算機 → Q5_ans → 點陣轉多邊形 → Q3_ans.shp</pre>
+<h3>Part A：高程 50～100 → Q3_50_100.shp</h3>
+<ol>
+<li><b>點陣計算機</b>（Spatial Analyst 工具 → 地圖代數），輸出 <code>Q5_elev.tif</code>：
+<pre>Con(("Q3" &gt;= 50) &amp; ("Q3" &lt;= 100), 1)</pre>
+<b>每個比較都要用括號包起來</b>，不然 <code>&amp;</code> 會比 <code>&gt;=</code> 先算，結果會錯。</li>
+<li><b>點陣轉多邊形</b>（轉換工具 → 從點陣）：輸入 <code>Q5_elev</code>，欄位 Value，輸出 <code>Q3_50_100.shp</code>。</li>
+</ol>
+<h3>Part B：河流 200 m 內 → River_200.shp</h3>
+<ol start="3">
+<li>做出累積流量：跟第 4 題步驟 1～5 相同。題目工具列有列 sink、fill，保險起見在地圖5重跑一次。</li>
+<li><b>條件函數</b>：<code>Value &gt; 1000</code>，true 值 1，false 留空，輸出 <code>Q5_river.tif</code>。這題是 <b>1000</b>，第 4 題是 800。</li>
+<li><b>歐幾里德距離</b>：Spatial Analyst 工具 → 距離 → <b>傳統</b> → 歐幾里德距離（跳出已棄用提示不用理）。輸入 <code>Q5_river</code>，<b>輸出網格大小填 20</b>，輸出 <code>Q5_dist.tif</code>。</li>
+<li><b>重新分類</b>：輸入 <code>Q5_dist</code>，表格改成兩列：<code>0 – 200</code> → 1；<code>200 – 最大值</code> → NODATA，輸出 <code>Q5_r200.tif</code>。也可以用點陣計算機寫 <code>Con("Q5_dist" &lt;= 200, 1)</code>。</li>
+<li><b>點陣轉多邊形</b>：輸入 <code>Q5_r200</code>，輸出 <code>River_200.shp</code>。</li>
+</ol>
+<h3>Part C：兩個條件都符合 → Q3_ans.shp</h3>
+<ol start="8">
+<li><b>點陣計算機</b>，輸出 <code>Q5_ans.tif</code>：
+<pre>Con(("Q3" &gt;= 50) &amp; ("Q3" &lt;= 100) &amp; ("Q5_dist" &lt;= 200), 1)</pre></li>
+<li><b>點陣轉多邊形</b>：輸入 <code>Q5_ans</code>，輸出 <code>Q3_ans.shp</code>。另一種做法是用「交集」工具，直接疊 <code>Q3_50_100.shp</code> 和 <code>River_200.shp</code>。</li>
+</ol>
+<div class="warn"><b>容易錯</b>：Con 的 false 填了 0，點陣轉多邊形會把 0 也轉成面、蓋滿整張圖；流量門檻寫成 800；距離工具的網格大小用預設值；三個 shp 檔名沒跟題目一字不差。</div>
+<figure><img src="img/q5.jpg" alt="高程 50 到 100 公尺、河流 200 公尺內、兩者交集三張預覽圖" loading="lazy"><figcaption>橘色是東半部丘陵帶，藍色是沿河道的帶狀區，紅色是兩者重疊的部分。</figcaption></figure>
+<div class="check"><b>對答案</b>：打開 tif 的屬性表看 Count，每格 400 m²。
+<table class="stack"><thead><tr><th>檔案</th><th>預期 Count</th><th>面積</th></tr></thead><tbody>
+<tr><td><code>Q5_elev</code></td><td class="n">160,052（應完全一致）</td><td class="n">約 64 km²</td></tr>
+<tr><td><code>Q5_r200</code></td><td class="n">約 22 萬</td><td class="n">約 89 km²</td></tr>
+<tr><td><code>Q5_ans</code></td><td class="n">約 7 萬</td><td class="n">約 28 km²</td></tr>
+</tbody></table>
+<code>Q5_elev</code> 若得到 152,216，代表用了 <code>&gt;</code>、<code>&lt;</code>，沒有包含 50 和 100。後兩個會因河道略有不同而差幾千格，屬正常。</div>
+</div></section>
+
+<section class="band panel" id="q6"><div class="wrap">
+<p class="kicker">第 6 題・製作地圖・20 分・對應實習 14、15</p>
+<h2>照範例做到一模一樣：289 站、5 級、藍色外框</h2>
+<table class="stack"><thead><tr><th>範例元素</th><th>規格</th></tr></thead><tbody>
+<tr><td>點</td><td>流域內的地下水站，圓點加黑框，黃到紅漸層</td></tr>
+<tr><td>分級（5 級）</td><td>1~15、15~30、30~60、60~120、120~298</td></tr>
+<tr><td>流域</td><td>藍色外框、中間無填色（內部分界線是資料本身就有）</td></tr>
+<tr><td>標籤</td><td>站名，例如「線西(4)」</td></tr>
+<tr><td>圖例</td><td>標題「圖例」→ 圖層名「地下水」→ 欄位標題「井頂高程(m)」→ 5 級。流域和底圖不出現在圖例</td></tr>
+<tr><td>指北針</td><td>黑色實心箭頭，上方有 N</td></tr>
+<tr><td>比例尺</td><td>0–10–20–40 公里，單位公里、文字寫「公里」</td></tr>
+<tr><td>底圖</td><td>海是亮藍色、山區有綠色陰影、有公路編號，看起來是「地形圖」（世界地形圖＋全球山影）</td></tr>
+</tbody></table>
+<h3>Part A：準備資料</h3>
+<ol>
+<li>開地圖6、建三個群組，加入 <code>濁水溪流域外框/濁水溪_Clip_Dissolve1.shp</code>（TWD97，共 4 個多邊形）。</li>
+<li><b>讀 Excel</b>：地理處理搜尋 <b>Excel 轉表格</b>（不是「表格轉 Excel」），輸入 <code>測站基本資料.xlsx</code>，<b>工作表選或手打「地下水」</b>，不能空著，空著會轉成第一張「雨量」。不行的話用 Excel 切到「地下水」分頁，另存成 CSV UTF-8，再直接拿 CSV 做下一步。</li>
+<li><b>XY 表格轉點</b>：X 選 X坐標、Y 選 Y坐標，座標系統 <b>TWD 1997 TM Taiwan</b>，應得到 972 點。</li>
+<li><b>按位置選擇</b>：地下水站「交集」濁水溪流域，選到 <b>289 站</b>。</li>
+<li>匯出圖徵存成 <code>地下水.shp</code>，圖例的圖層名就會直接是「地下水」。</li>
+</ol>
+<h3>Part B：符號系統</h3>
+<ol start="6">
+<li><b>地下水</b>：分級色彩，欄位井頂高程（轉檔後可能叫 <code>井頂高程_m_</code>），方法選<b>手動間隔</b>，類別 5，上限依序 <b>15、30、60、120、298</b>，色彩黃到紅；<b>標籤手動改成「1~15」…「120~298」</b>；符號圓形黑框。</li>
+<li><b>濁水溪_Clip_Dissolve1</b>：單一符號 → 點符號 →「屬性」分頁，填滿色彩<b>無色彩</b>、外框藍色、寬 1.5～2 pt。</li>
+<li><b>標籤</b>：在地下水上按右鍵開啟「標籤」，欄位選<b>站名</b>。太密的地方會自動隱藏，屬正常。</li>
+<li><b>底圖</b>：「地圖」頁籤 →「底圖」→「地形圖」。</li>
+<li>對地下水按右鍵「縮放至圖層」，範圍框住點，不是整個流域。</li>
+</ol>
+<h3>Part C：版面</h3>
+<ol start="11">
+<li>「插入」→「新增版面配置」→ A4 橫向，再「插入」→「地圖框」放入地圖6。</li>
+<li><b>圖例</b>：標題改「圖例」；圖例項目<b>取消勾選流域與底圖</b>；欄位標題要顯示「井頂高程(m)」，可在內容窗格直接改字，或把欄位別名設成它。</li>
+<li><b>指北針</b>：黑色實心箭頭加 N。<b>比例尺</b>：單位改公里、標籤文字「公里」，分割成 0–10–20–40。</li>
+<li>存檔；有時間再「共用」→「匯出版面」存一張 PNG 到輸出資料夾當備份。</li>
+</ol>
+<div class="check"><b>對答案</b>：流域內 <b>289 站</b>（220 現存 + 69 已廢，範例上的斗六、鯉魚(1)、西港(1)、中山都是已廢站，所以不要篩）。井頂高程最低 1.003 m、最高 297.5 m。各級站數依序 <b>144、69、48、18、10</b>；紅色那 10 站都在東邊竹山、社寮、鯉魚、新民一帶。</div>
+<div class="warn"><b>最容易被扣分</b>：流域沒改無填色、圖例標籤沒改成「1~15」格式、比例尺單位不是公里、圖例多了流域或底圖。交卷前對著範例逐項檢查。</div>
+</div></section>
+
+<section class="band panel" id="fix"><div class="wrap">
+<p class="kicker">錯誤排除</p>
+<h2>練習時遇過的問題與解法</h2>
+<table class="stack"><thead><tr><th>狀況</th><th>原因</th><th>解法</th></tr></thead><tbody>
+<tr><td>ERROR 000732：圖徵類別位置不存在或不受支援</td><td>專案改過名或搬過位置，預設 gdb 指到不存在的路徑</td><td>輸出改用資料夾圖示指到輸出資料夾存成 shp／tif；或在目錄「資料庫」新增檔案地理資料庫，右鍵「設為預設值」</td></tr>
+<tr><td>累積流量整張全黑</td><td>值從 0 到十萬以上，絕大多數格子接近 0，線性拉伸會擠在黑色端</td><td>符號系統的拉伸類型改「直方圖等化」，或改「分類」以 800 為斷點</td></tr>
+<tr><td>Excel 轉表格找不到「地下水」</td><td>開成「表格轉 Excel」，或檔案還沒選好</td><td>確認工具名稱；在工作表欄位手打「地下水」；或另存 CSV UTF-8</td></tr>
+<tr><td>XY 轉點的點跑到奇怪的地方</td><td>座標系統沒改，仍是 WGS84</td><td>重做並選 TWD 1997 TM Taiwan</td></tr>
+<tr><td>點陣轉多邊形整片蓋滿</td><td>Con 的 false 值填了 0</td><td>false 留空，讓非目標格子成為 NoData</td></tr>
+<tr><td>流向出現 3、5 等奇怪的值</td><td>用了沒填過 sink 的 DEM</td><td>流動方向的輸入改成填充後的網格</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band panel" id="list"><div class="wrap">
+<p class="kicker">交卷前兩分鐘</p>
+<h2>逐題檢查清單</h2>
+<table class="stack"><thead><tr><th>題目</th><th>檢查項目</th></tr></thead><tbody>
+<tr><td>通用</td><td>專案名 學號_Final；每題一張地圖；三個群組都有；成果在輸出資料夾；已存檔並壓縮</td></tr>
+<tr><td>第 1 題</td><td>道路 5 列、建物 3 列，名稱都有填，已儲存編輯</td></tr>
+<tr><td>第 2 題</td><td>那羅溪水位站 3 筆、大內外500m集水區 4 筆、無水位站子集水區 624 筆</td></tr>
+<tr><td>第 3 題</td><td>5 個成果都用 Q3 當輸入；等高線只有 75／150／225</td></tr>
+<tr><td>第 4 題</td><td>填充後流向只有 8 種值；Con 門檻 800；流域數 = 河流鍊段數</td></tr>
+<tr><td>第 5 題</td><td>Con 門檻 1000；Q5_elev Count 160,052；三個 shp 檔名正確</td></tr>
+<tr><td>第 6 題</td><td>289 站；5 級標籤格式；流域無填色；圖例只有地下水；比例尺公里</td></tr>
+</tbody></table>
+</div></section>
+
+<script>
+{
+  const pres=document.querySelectorAll('pre');
+  pres.forEach(p=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='cp';b.textContent='複製';
+    b.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(p.innerText.replace(/^複製\s*/,''));b.textContent='已複製';}
+      catch(e){b.textContent='請手動選取';}
+      setTimeout(()=>{b.textContent='複製'},1600);
+    });
+    p.prepend(b);
+  });
+}
+</script>
+</body>
+</html>
